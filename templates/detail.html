@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thị Trường Cầu Thủ - Chi Tiết Cầu Thủ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/detail.css') }}">
+    <script src="{{ url_for('static', filename='js/detail.js') }}" defer></script>
+</head>
+<body>
+    <div class="detail-container">
+        <img src="{{ player[8] }}" alt="{{ player[1] }}">
+        <h1>{{ player[1] }}</h1>
+        <p>Tuổi: {{ player[2] }}</p>
+        <p>Vị Trí: {{ player[3] }}</p>
+        <p>Mô Tả: {{ player[6] }}</p>
+        <p>Giá: {{ player[7] }} triệu VNĐ</p>
+        <form method="POST" action="{{ url_for('cart') }}">
+            <input type="hidden" name="player_id" value="{{ player[0] }}">
+            <button type="submit">Thêm Vào Giỏ Hàng</button>
+        </form>
+    </div>
+</body>
+</html>
