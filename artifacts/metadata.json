@@ -1,0 +1,15 @@
+{
+  "chosen_model": "HuberRegressor",
+  "training": {
+    "fitted_on": "full_clean_dataset",
+    "n_samples": 17319,
+    "n_features": 36,
+    "timestamp": "2025-09-19 02:28:40"
+  },
+  "eval_reference_on_holdout": {
+    "MAE_coins": 5768.810608,
+    "MAPE_pct": 57.762433,
+    "R2": 0.35893
+  },
+  "target": "Price_num"
+}

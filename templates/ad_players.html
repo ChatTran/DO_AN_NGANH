@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin • Cầu thủ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ad_players.css') }}">
+</head>
+<body>
+  <header class="admin-header">
+    <div>Admin • Quản lý cầu thủ</div>
+    <nav class="admin-nav">
+      <a href="{{ url_for('main.admin_users') }}">Quản lý user</a>
+      <a href="{{ url_for('main.players') }}">← Về danh sách</a>
+      <a href="{{ url_for('main.logout') }}">Đăng xuất</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with msgs = get_flashed_messages(with_categories=True) %}
+      {% if msgs %}
+        {% for cat, msg in msgs %}
+          <div class="alert {{ 'alert-success' if cat=='success' else 'alert-error' }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form class="filters" method="get" action="{{ url_for('main.admin_players') }}">
+      <input type="text" name="q" value="{{ q or '' }}" placeholder="Tìm theo tên/vị trí/CLB/quốc tịch">
+      <label class="checkbox">
+        <input type="checkbox" name="only_unsold" value="1" {{ 'checked' if only_unsold else '' }}>
+        Chỉ hiển thị chưa bán
+      </label>
+      <button type="submit" class="btn">Lọc</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Tên</th><th>Giá</th><th>Vị trí</th><th>Quốc tịch</th><th>CLB</th><th>Đã bán?</th><th>Owner</th><th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in players %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ "{:,.0f}".format((p.price or 0)|float) }} ₫</td>
+            <td>{{ p.position }}</td>
+            <td>{{ p.nationality }}</td>
+            <td>{{ p.club }}</td>
+            <td>{{ '✓' if p.is_sold else '✗' }}</td>
+            <td>{{ p.owner_user_id or '-' }}</td>
+            <td class="actions">
+              <form method="post"
+                    action="{{ url_for('main.admin_player_delete', player_id=p.id, q=q, only_unsold=1 if only_unsold else 0) }}"
+                    onsubmit="return confirm('Xoá cầu thủ này?');">
+                <button class="btn btn-danger" type="submit">Xoá</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="9">Không có dữ liệu.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

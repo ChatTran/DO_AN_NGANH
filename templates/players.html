@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thị Trường Cầu Thủ - Trang Chủ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/players.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">Thị Trường Cầu Thủ</div>
+
+        <nav class="site-nav">
+            <!-- Hàng trên -->
+            <div class="nav-row nav-top">
+                {% if session.get('user_id') %}
+                    <span class="hello">Xin chào, <em>{{ session.get('username') }}</em></span>
+                    {% if session.get('role') == 'admin' %}
+                      <a class="link admin" href="{{ url_for('main.admin_players') }}">Admin</a>
+                    {% endif %}
+                    <a class="link" href="{{ url_for('main.logout') }}"
+                        onclick="return confirm('Bạn có chắc muốn đăng xuất không?')">
+                        Đăng Xuất
+                    </a>
+                {% else %}
+                    <a class="link" href="{{ url_for('main.login') }}">Đăng Nhập</a>
+                    <a class="link" href="{{ url_for('main.signup') }}">Đăng Ký</a>
+                {% endif %}
+            </div>
+
+            <!-- Hàng dưới -->
+            <div class="nav-row nav-bottom">
+                <a class="link" href="{{ url_for('main.players') }}">Trang Chủ</a>
+                <a class="link" href="{{ url_for('main.sell') }}">Đăng Bán</a>
+                <a class="link" href="{{ url_for('main.cart') }}">Giỏ Hàng</a>
+                <a class="link" href="{{ url_for('main.dudoan') }}">Dự Đoán</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="banner">
+        <h1>Mua Và Bán Cầu Thủ Bóng Đá</h1>
+        <form class="search-bar" method="get" action="{{ url_for('main.players') }}">
+            <input type="text" name="q" placeholder="Tìm kiếm cầu thủ..." value="{{ q or '' }}">
+            <p class="note">* bạn có thể nhập Tên, vị trí, câu lạc bộ.</p>
+        </form>
+    </div>
+
+    <div class="player-grid">
+    {% for p in players %}
+        <div class="player-card">
+            <img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}">
+            <h3>{{ p.name }}</h3>
+            <p>Tuổi: {{ p.age }}</p>
+            <p>Vị trí: {{ p.position }}</p>
+            <p>Quốc tịch: {{ p.nationality }}</p>
+            <p>CLB: {{ p.club }}</p>
+            <p class="price">{{ "{:,.0f}".format((p.price or 0)|float) }} ₫</p>
+            <div class="actions">
+                <form action="{{ url_for('main.buy_now', player_id=p.id) }}" method="post" style="flex:1">
+                    <button type="submit">Mua</button>
+                </form>
+                <a class="btn-outline" href="{{ url_for('main.detail', player_id=p.id) }}" style="flex:1">Chi tiết</a>
+            </div>
+        </div>
+    {% else %}
+        <p>Chưa có cầu thủ nào.</p>
+    {% endfor %}
+    </div>
+</body>
+</html>

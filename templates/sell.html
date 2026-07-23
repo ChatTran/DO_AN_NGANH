@@ -1,34 +1,64 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thị Trường Cầu Thủ - Đăng Bán Cầu Thủ</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/sell.css') }}">
-    <script src="{{ url_for('static', filename='js/sell.js') }}" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng bán cầu thủ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sell.css') }}">
 </head>
 <body>
-    <form method="POST" enctype="multipart/form-data">
-        <label for="name">Tên:</label>
-        <input type="text" id="name" name="name" required>
-        <label for="age">Tuổi:</label>
-        <input type="number" id="age" name="age" required>
-        <label for="position">Vị Trí:</label>
-        <select id="position" name="position" required>
-            <option value="Tiền Đạo">Tiền Đạo</option>
-            <option value="Tiền Vệ">Tiền Vệ</option>
-            <option value="Hậu Vệ">Hậu Vệ</option>
-            <option value="Thủ Môn">Thủ Môn</option>
-        </select>
-        <label for="nationality">Quốc Tịch:</label>
-        <input type="text" id="nationality" name="nationality" required>
-        <label for="club">Câu Lạc Bộ:</label>
-        <input type="text" id="club" name="club" required>
-        <label for="description">Mô Tả:</label>
-        <textarea id="description" name="description" required></textarea>
-        <label for="image">Chọn Ảnh:</label>
-        <input type="file" id="image" name="image" accept="image/*" required>
-        <button type="submit">Gửi</button>
+    <header class="site-header">
+        <a class="back-link" href="{{ url_for('main.players') }}">← Trang chủ</a>
+    </header>
+
+  <main class="sell-container">
+    <h1>Đăng bán cầu thủ</h1>
+
+    {% if errors %}
+      <div class="alert">
+        {% for e in errors %}<div>• {{ e }}</div>{% endfor %}
+      </div>
+    {% endif %}
+
+    <form class="sell-form" action="{{ url_for('main.sell') }}" method="post" enctype="multipart/form-data">
+      <div class="grid">
+        <label>Họ tên*
+          <input type="text" name="name" value="{{ form.get('name','') }}" required>
+        </label>
+
+        <label>Tuổi
+          <input type="number" name="age" min="10" max="60" value="{{ form.get('age','') }}">
+        </label>
+
+        <label>Vị trí
+          <input type="text" name="position" placeholder="ST / RW / CAM..." value="{{ form.get('position','') }}">
+        </label>
+
+        <label>Quốc tịch
+          <input type="text" name="nationality" value="{{ form.get('nationality','') }}">
+        </label>
+
+        <label>CLB
+          <input type="text" name="club" value="{{ form.get('club','') }}">
+        </label>
+
+        <label>Giá (VND)* 
+          <input type="number" name="price" min="0" step="1000" value="{{ form.get('price','') }}" required>
+        </label>
+      </div>
+
+      <label>Mô tả
+        <textarea name="description" rows="4">{{ form.get('description','') }}</textarea>
+      </label>
+
+      <label>Ảnh đại diện* (JPG/PNG/WebP)
+        <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" required>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Đăng bán</button>
+      </div>
     </form>
+  </main>
 </body>
 </html>

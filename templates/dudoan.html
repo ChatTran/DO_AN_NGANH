@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Dự đoán giá cầu thủ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dudoan.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="{{ url_for('main.players') }}">← Trang Chủ</a>
+  </header>
+
+  <main class="container">
+    <h1>Dự đoán giá cầu thủ (đầy đủ đặc trưng)</h1>
+
+    <section class="grid">
+      <!-- FORM tạo từ schema -->
+      <form class="card predict-form" onsubmit="return false;">
+        <!-- Numeric -->
+        <div class="section-title">Numeric</div>
+        <div class="grid-nums">
+          {% for c,meta in num_meta.items() %}
+          <div class="num-item" data-num="{{ c }}">
+            <div class="row">
+              <span class="label">{{ c }}</span>
+              <span class="val">
+                {% if meta.is_int %}{{ meta.default|round(0)|int }}{% else %}{{ meta.default|round(1) }}{% endif %}
+              </span>
+            </div>
+
+            {% if meta.is_int and meta.min is not none and meta.max is not none %}
+              <input type="range"
+                     min="{{ meta.min|int }}" max="{{ meta.max|int }}"
+                     value="{{ meta.default|round(0)|int }}"
+                     oninput="this.parentElement.querySelector('.val').textContent=this.value">
+            {% else %}
+              <input type="number" step="0.1"
+                     value="{{ meta.default|round(1) }}"
+                     oninput="this.parentElement.querySelector('.val').textContent=this.value">
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Flags -->
+        <div class="section-title">Vị trí có thể đá</div>
+        <div class="flags">
+          {% for p in flag_positions %}
+          <label class="flag">
+            <input type="checkbox" class="flag-pos" value="{{ p }}" {% if loop.index0 < 2 %}checked{% endif %}>
+            {{ p }}
+          </label>
+          {% endfor %}
+        </div>
+
+        <!-- Categorical -->
+        <div class="section-title">Categorical</div>
+        <div class="grid-cats">
+          {% for c in all_cat_keys %}
+          <label data-cat="{{ c }}">
+            {{ c }}
+            <select>
+              {% for v in cats_options[c] %}
+                <option value="{{ v }}">{{ v }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          {% endfor %}
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btnPredict" type="button">Dự đoán</button>
+          <button class="btn" id="btnReset" type="reset">Làm lại</button>
+        </div>
+      </form>
+
+      <!-- Kết quả -->
+      <aside class="card result-panel">
+        <h3>Kết quả dự kiến</h3>
+        <div class="muted">Giá hiển thị làm tròn 1 chữ số (định dạng K/M)</div>
+        <div class="price" id="r_price">—</div>
+        <div class="muted" id="r_err"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    // Hiển thị theo K/M, giữ 1 chữ số thập phân
+    function formatKM(n){
+      if (n >= 1_000_000) return (n/1_000_000).toFixed(1) + 'M';
+      if (n >= 1_000)     return (n/1_000).toFixed(1) + 'K';
+      return Number(n).toFixed(1);
+    }
+
+    function gatherPayload(){
+      const num = {};
+      document.querySelectorAll('.num-item[data-num]').forEach(box => {
+        const k = box.getAttribute('data-num');
+        const inp = box.querySelector('input');
+        num[k] = (inp && inp.value !== '') ? Number(inp.value) : null;
+      });
+
+      const flags = Array.from(document.querySelectorAll('.flag-pos:checked')).map(x => x.value);
+
+      const cat = {};
+      document.querySelectorAll('[data-cat]').forEach(lbl => {
+        const k = lbl.getAttribute('data-cat');
+        const sel = lbl.querySelector('select');
+        cat[k] = sel ? sel.value : null;
+      });
+
+      return { num, flags, cat };
+    }
+
+    async function predict(){
+      document.getElementById('r_err').textContent = '';
+      document.getElementById('r_price').textContent = 'Đang tính...';
+
+      try{
+        const payload = gatherPayload();
+        const res = await fetch("{{ url_for('main.api_predict') }}", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if(!data.ok){
+          document.getElementById('r_price').textContent = '—';
+          document.getElementById('r_err').textContent = data.error || 'Lỗi không rõ.';
+          return;
+        }
+        document.getElementById('r_price').textContent = `${formatKM(data.price)} coins`;
+      }catch(e){
+        console.error(e);
+        document.getElementById('r_price').textContent = '—';
+        document.getElementById('r_err').textContent = 'Lỗi kết nối server.';
+      }
+    }
+
+    function resetResult(){
+      document.getElementById('r_price').textContent = '—';
+      document.getElementById('r_err').textContent = '';
+    }
+
+    document.getElementById('btnPredict').addEventListener('click', predict);
+    document.getElementById('btnReset').addEventListener('click', resetResult);
+  </script>
+</body>
+</html>

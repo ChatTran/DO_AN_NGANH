@@ -1,28 +1,50 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thị Trường Cầu Thủ - Đăng Ký</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
-    <script src="{{ url_for('static', filename='js/signup.js') }}" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 <body>
-    <a href="{{ url_for('index') }}" class="back-home">← Trang chủ</a>
-    <div class="login-container">
-        <form method="POST">
-            <label for="username">Địa Chỉ Email</label>
-            <input type="text" id="username" name="username" required>
-            
-            <label for="password">Mật Khẩu</label>
-            <input type="password" id="password" name="password" required>
-            
-            <label for="confirm_password">Xác Nhận Mật Khẩu</label>
-            <input type="password" id="confirm_password" name="confirm_password" required>
+  <header class="site-header">
+    <a class="back-link" href="{{ url_for('main.home') }}">← Trang Chủ</a>
+  </header>
 
-            <button type="submit">Đăng Ký</button>
-            <p>Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng Nhập</a></p>
-        </form>
+  <main class="auth-container">
+    <h1>Đăng ký</h1>
+
+    {# Thông báo thành công (nếu có) #}
+    {% if success_msg %}
+      <div class="alert alert-success">{{ success_msg }}</div>
+    {% endif %}
+
+    {# Danh sách lỗi (nếu có) #}
+    {% if errors %}
+      <div class="alert">
+        {% for e in errors %}<div>• {{ e }}</div>{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="auth-form" action="{{ url_for('main.signup', next=request.args.get('next')) }}">
+      <label>Tên đăng nhập*
+        <input type="text" name="username" value="{{ form.get('username','') if form else '' }}" required>
+      </label>
+
+      <label>Mật khẩu*
+        <input type="password" name="password" required>
+      </label>
+
+      <label>Xác nhận mật khẩu*
+        <input type="password" name="confirm_password" required>
+      </label>
+
+      <button class="btn btn-primary" type="submit">Tạo tài khoản</button>
+    </form>
+
+    <div class="switch">
+      Đã có tài khoản? <a href="{{ url_for('main.login', next=request.args.get('next')) }}">Đăng nhập</a>
     </div>
+  </main>
 </body>
 </html>

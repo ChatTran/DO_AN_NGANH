@@ -1,24 +1,72 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thị Trường Cầu Thủ - Giỏ Hàng</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css') }}">
-    <script src="{{ url_for('static', filename='js/cart.js') }}" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giỏ hàng (đã mua)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css') }}">
 </head>
 <body>
-    <h2>Giỏ Hàng</h2>
-    {% for player in cart_players %}
-        <div class="cart-item">
-            <img src="{{ player[8] }}" alt="{{ player[1] }}">
-            <h3>{{ player[1] }}</h3>
-            <p>{{ player[7] }} triệu VNĐ</p>
+  <header class="site-header">
+    <a class="back-link" href="{{ url_for('main.players') }}">← Tiếp tục mua</a>
+  </header>
+
+  <main class="cart-container">
+    <h1>Đã mua của bạn</h1>
+
+    {# thông báo (nếu có flash từ server) #}
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}
+        <div class="flash-wrap">
+          {% for cat, msg in msgs %}
+            <div class="flash {{ 'flash-success' if cat=='success' else 'flash-error' }}">{{ msg }}</div>
+          {% endfor %}
         </div>
-    {% endfor %}
-    <div class="total">
-        <p>Tổng: {{ total }} triệu VNĐ</p>
-        <a href="{{ url_for('checkout') }}"><button class="checkout-btn">Thanh Toán</button></a>
-    </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if purchased %}
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Cầu thủ</th>
+          <th class="t-right">Giá mua</th>
+          <th class="t-right">Thời gian</th>
+          <th class="t-center">Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for it in purchased %}
+        <tr>
+          <td>
+            <div class="cell-player">
+              <img class="cart-thumb" src="{{ url_for('static', filename=it.image_path) }}" alt="{{ it.name }}">
+              <div>
+                <div class="player-name">{{ it.name }}</div>
+                <div class="player-sub">{{ it.position }} • {{ it.club }}</div>
+              </div>
+            </div>
+          </td>
+
+          <td class="t-right">{{ "{:,.0f}".format((it.price or 0)|float) }} ₫</td>
+          <td class="t-right">{{ it.updated_at }}</td>
+
+          <td class="t-center">
+            <form method="post"
+                  action="{{ url_for('main.resell', player_id=it.id) }}"
+                  onsubmit="return confirm('Đưa {{ it.name }} về thị trường?');">
+              <button class="btn btn-primary" type="submit">Đăng bán lại</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-total">Tổng đã chi: {{ "{:,.0f}".format((total or 0)|float) }} ₫</div>
+    {% else %}
+      <p>Bạn chưa mua cầu thủ nào. Hãy quay lại trang chủ để mua ngay!</p>
+    {% endif %}
+  </main>
 </body>
 </html>

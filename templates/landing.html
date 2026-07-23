@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thị Trường Cầu Thủ – Chào mừng</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+  <!-- Hậu cảnh sinh động: bóng bay + bokeh -->
+  <div class="decor">
+    <!-- 6 quả bóng đá SVG mờ, bay & xoay -->
+    <svg class="ball b1" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#ffffff15" stroke="#ffffff2a" stroke-width="3"/>
+      <polygon points="50,18 65,28 60,45 40,45 35,28" fill="#ffffff2a"/>
+    </svg>
+    <svg class="ball b2" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#ffffff10" stroke="#ffffff26" stroke-width="3"/>
+      <polygon points="50,18 65,28 60,45 40,45 35,28" fill="#ffffff22"/>
+    </svg>
+    <svg class="ball b3" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#ffffff12" stroke="#ffffff22" stroke-width="3"/>
+      <polygon points="50,18 65,28 60,45 40,45 35,28" fill="#ffffff24"/>
+    </svg>
+    <svg class="ball b4" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#ffffff12" stroke="#ffffff22" stroke-width="3"/>
+      <polygon points="50,18 65,28 60,45 40,45 35,28" fill="#ffffff24"/>
+    </svg>
+    <svg class="ball b5" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#ffffff12" stroke="#ffffff22" stroke-width="3"/>
+      <polygon points="50,18 65,28 60,45 40,45 35,28" fill="#ffffff24"/>
+    </svg>
+    <svg class="ball b6" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#ffffff12" stroke="#ffffff22" stroke-width="3"/>
+      <polygon points="50,18 65,28 60,45 40,45 35,28" fill="#ffffff24"/>
+    </svg>
+  </div>
+
+  <header class="landing-header">
+    <div class="brand">Thị Trường Cầu Thủ</div>
+    <nav>
+      <a class="btn" href="{{ url_for('main.login') }}">Đăng nhập</a>
+      <a class="btn btn-primary" href="{{ url_for('main.signup') }}">Đăng ký</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <h1>Chợ cầu thủ bóng đá trực tuyến</h1>
+    <p>Mua – Bán cầu thủ dễ dàng, minh bạch, nhanh chóng. Đăng nhập để bắt đầu.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="{{ url_for('main.login') }}">Bắt đầu ngay</a>
+      <a class="btn" href="{{ url_for('main.signup') }}">Tạo tài khoản</a>
+    </div>
+  </main>
+
+  <!-- Dải badge/logo chạy ngang -->
+  <section class="marquee" aria-hidden="true">
+    <div class="track">
+      <!-- dùng “badge” giả lập logo CLB/giải đấu; có thể thay bằng <img class="logo-img" src="{{ url_for('static', filename='uploads/logos/xxx.png') }}"> -->
+      <div class="badge">Premier League</div>
+      <div class="badge">LaLiga</div>
+      <div class="badge">Serie A</div>
+      <div class="badge">Bundesliga</div>
+      <div class="badge">Ligue 1</div>
+      <div class="badge">MLS</div>
+      <div class="badge">UCL</div>
+      <div class="badge">AFC Champions</div>
+
+      <!-- lặp lần 2 để cuộn vô hạn mượt mà -->
+      <div class="badge">Premier League</div>
+      <div class="badge">LaLiga</div>
+      <div class="badge">Serie A</div>
+      <div class="badge">Bundesliga</div>
+      <div class="badge">Ligue 1</div>
+      <div class="badge">MLS</div>
+      <div class="badge">UCL</div>
+      <div class="badge">AFC Champions</div>
+    </div>
+  </section>
+
+  <!-- Nhấn mạnh 3 ưu điểm nhỏ gọn -->
+  <section class="features">
+    <div class="feat">
+      <div class="icon">⚽</div>
+      <h3>Nhanh & tiện</h3>
+      <p>Mua – bán trong vài cú nhấp, trải nghiệm mượt mà.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">🔒</div>
+      <h3>Minh bạch</h3>
+      <p>Giá rõ ràng, dữ liệu nhất quán, theo dõi dễ dàng.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">🚀</div>
+      <h3>Mở rộng</h3>
+      <p>Hỗ trợ nhiều giải đấu & câu lạc bộ trên toàn cầu.</p>
+    </div>
+  </section>
+</body>
+</html>

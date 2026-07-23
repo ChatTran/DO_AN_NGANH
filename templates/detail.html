@@ -1,24 +1,49 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thị Trường Cầu Thủ - Chi Tiết Cầu Thủ</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/detail.css') }}">
-    <script src="{{ url_for('static', filename='js/detail.js') }}" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ p.name }} - Chi tiết</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/detail.css') }}">
 </head>
 <body>
-    <div class="detail-container">
-        <img src="{{ player[8] }}" alt="{{ player[1] }}">
-        <h1>{{ player[1] }}</h1>
-        <p>Tuổi: {{ player[2] }}</p>
-        <p>Vị Trí: {{ player[3] }}</p>
-        <p>Mô Tả: {{ player[6] }}</p>
-        <p>Giá: {{ player[7] }} triệu VNĐ</p>
-        <form method="POST" action="{{ url_for('cart') }}">
-            <input type="hidden" name="player_id" value="{{ player[0] }}">
-            <button type="submit">Thêm Vào Giỏ Hàng</button>
-        </form>
+  <header class="site-header">
+    <a class="back-link" href="{{ url_for('main.players') }}">← Trang chủ</a>
+  </header>
+
+  <main class="detail-wrapper">
+    <div class="detail-grid">
+      <!-- Cột 1: Ảnh -->
+      <div class="col-media">
+        <img class="detail-image" src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}">
+      </div>
+
+      <!-- Cột 2: Thông tin + mô tả (có thể dài) -->
+      <section class="col-info">
+        <h1 class="detail-title">{{ p.name }}</h1>
+        <ul class="detail-meta">
+          <li><b>Tuổi:</b> {{ p.age }}</li>
+          <li><b>Vị trí:</b> {{ p.position }}</li>
+          <li><b>Quốc tịch:</b> {{ p.nationality }}</li>
+          <li><b>CLB:</b> {{ p.club }}</li>
+        </ul>
+
+        <!-- Mô tả dài, không ảnh hưởng tới khối mua hàng -->
+        <div class="detail-desc">
+          {{ desc or p.description or "—" }}
+        </div>
+      </section>
+
+      <!-- Cột 3: “Mua hàng” — tách riêng, giữ vị trí ổn định -->
+      <aside class="col-buy">
+        <div class="buy-box">
+          <div class="buy-price">{{ "{:,.0f}".format((p.price or 0)|float) }} ₫</div>
+          <form action="{{ url_for('main.buy_now', player_id=p.id) }}" method="post">
+             <button type="submit" class="btn btn-primary btn-full">Mua</button>
+          </form>
+        </div>
+      </aside>
     </div>
+  </main>
 </body>
 </html>

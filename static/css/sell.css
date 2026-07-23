@@ -1,38 +1,53 @@
+* { box-sizing: border-box; }
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f8f9fa;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f6f8fb;
+  color: #111827;
 }
 
-form {
-    max-width: 400px;
-    margin: 20px auto;
-    background-color: white;
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+/* Header */
+.site-header { background: #001f3f; color:#fff; padding:12px 16px; }
+.back-link { color:#fff; text-decoration:none; }
+
+/* Container */
+.sell-container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.sell-container h1 { margin: 0 0 16px; }
+
+/* Alert */
+.alert { background:#fff3cd; border:1px solid #ffeeba; color:#664d03; padding:10px 12px; border-radius:8px; margin-bottom:12px; }
+
+/* Form */
+.sell-form {
+  background:#fff;
+  border-radius:12px;
+  padding:16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.sell-form label { display:flex; flex-direction:column; gap:6px; font-weight:600; }
+.sell-form input, .sell-form textarea {
+  padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; font-weight:500;
+}
+.sell-form textarea { resize: vertical; }
+
+.grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
 }
 
-form label {
-    display: block;
-    margin-top: 10px;
-}
+/* Actions */
+.actions { text-align:right; }
+.btn { border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; }
+.btn-primary { background:#0d6efd; color:#fff; }
+.btn-primary:hover { filter:brightness(.95); }
 
-form input, form select, form textarea {
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
+.site-header { background:#001f3f; color:#fff; padding:12px 16px; }
+.back-link { color:#fff; text-decoration:none; }
 
-form button {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 10px;
-    margin-top: 10px;
-    border-radius: 5px;
-    cursor: pointer;
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
 }

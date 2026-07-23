@@ -1,0 +1,43 @@
+{
+  "numeric": [
+    "RAT",
+    "PAC",
+    "SHO",
+    "PAS",
+    "DRI",
+    "DEF",
+    "PHY",
+    "IGS",
+    "SKI",
+    "WF",
+    "Popularity",
+    "height_cm",
+    "weight_kg",
+    "BMI",
+    "num_alt_pos",
+    "attack_wr_ord",
+    "defense_wr_ord",
+    "can_play_GK",
+    "can_play_CB",
+    "can_play_LB",
+    "can_play_RB",
+    "can_play_LWB",
+    "can_play_RWB",
+    "can_play_CDM",
+    "can_play_CM",
+    "can_play_CAM",
+    "can_play_LM",
+    "can_play_RM",
+    "can_play_LW",
+    "can_play_RW",
+    "can_play_ST",
+    "can_play_CF"
+  ],
+  "categorical": [
+    "primary_pos",
+    "card_program",
+    "accel_type",
+    "body_type"
+  ],
+  "target": "Price_num"
+}

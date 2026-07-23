@@ -1,21 +1,92 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; }
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f8f9fa;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f6f8fb;
+  color: #111827;
 }
 
-.detail-container {
-    max-width: 600px;
-    margin: 20px auto;
-    background-color: white;
-    padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    text-align: center;
+/* ===== Header ===== */
+.site-header {
+  background: #001f3f;
+  color: #fff;
+  padding: 12px 16px;
+}
+.site-header .back-link { color: #fff; text-decoration: none; }
+
+/* ===== Layout (3 cột) ===== */
+.detail-wrapper {
+  max-width: 1200px;               /* rộng hơn để đủ 3 cột */
+  margin: 24px auto;
+  padding: 0 16px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.35fr 0.8fr; /* Ảnh | Thông tin | Buy box */
+  gap: 24px;
+  align-items: start;               /* giữ buy-box không bị đẩy theo mô tả */
 }
 
-.detail-container img {
-    width: 200px;
-    height: auto;
+/* Cột 1: Ảnh */
+.detail-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+
+/* Cột 2: Thông tin + mô tả */
+.detail-title { margin: 0 0 8px; font-size: 32px; line-height: 1.2; }
+.detail-meta  { list-style: none; padding: 0; margin: 0 0 12px; }
+.detail-meta li { margin: 6px 0; color: #374151; }
+
+/* Mô tả dài – cho phép xuống dòng, có thể đặt max-height để không kéo trang quá dài */
+.detail-desc {
+  color: #374151;
+  white-space: pre-line;     /* giữ line-break bạn nhập trong DB/Workbench */
+  line-height: 1.6;
+  /* Bật 2 dòng dưới nếu muốn hạn chế chiều cao mô tả:
+  max-height: 280px;
+  overflow: auto;
+  */
+}
+
+/* Cột 3: Buy box (tách riêng) */
+.buy-box {
+  position: sticky; top: 16px;   /* luôn ở vị trí ổn định khi cuộn */
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+.buy-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0b5ed7;
+  margin: 0 0 14px;
+}
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary { background: #0d6efd; color: #fff; }
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-full { width: 100%; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;     /* 2 cột: Ảnh | Nội dung */
+  }
+  .col-buy { grid-column: 1 / -1; }     /* buy-box xuống hàng riêng */
+  .buy-box { position: static; }        /* thôi sticky trên màn nhỏ */
+}
+@media (max-width: 700px) {
+  .detail-grid { grid-template-columns: 1fr; } /* 1 cột: xếp dọc */
 }
